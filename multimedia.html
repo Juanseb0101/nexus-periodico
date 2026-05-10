@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="NEXUS — Videos y galerías fotográficas.">
+  <title>NEXUS — Multimedia</title>
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/components.css">
+  <link rel="stylesheet" href="assets/css/responsive.css">
+</head>
+<body>
+  <div class="app">
+
+    <button class="hamburger" aria-label="Menú"><span></span></button>
+    <div class="sidebar-overlay"></div>
+
+    <aside class="sidebar" role="navigation" aria-label="Navegación principal">
+      <a href="index.html" class="sidebar-logo">
+        <span class="logo-icon"><span>N</span></span>
+        NEXUS
+      </a>
+      <nav class="sidebar-nav">
+        <span class="sidebar-section-label">Menú</span>
+        <a href="index.html" class="sidebar-link" data-page="index">Inicio</a>
+        <a href="multimedia.html" class="sidebar-link active" data-page="multimedia">Multimedia</a>
+        <a href="suscripcion.html" class="sidebar-link" data-page="suscripcion">Suscripción</a>
+        <span class="sidebar-section-label">Secciones</span>
+        <a href="categoria.html?cat=Internacional" class="sidebar-link">Internacional</a>
+        <a href="categoria.html?cat=Política" class="sidebar-link">Política</a>
+        <a href="categoria.html?cat=Tecnología" class="sidebar-link">Tecnología</a>
+        <a href="categoria.html?cat=Deportes" class="sidebar-link">Deportes</a>
+        <a href="categoria.html?cat=Cultura" class="sidebar-link">Cultura</a>
+        <a href="categoria.html?cat=Ciencia" class="sidebar-link">Ciencia</a>
+        <a href="categoria.html?cat=Opinión" class="sidebar-link">Opinión</a>
+        <span class="sidebar-section-label">Cuenta</span>
+        <a href="auth.html" class="sidebar-link" data-page="auth">Iniciar sesión</a>
+        <!-- Estado autenticado -->
+        <a href="perfil.html" class="sidebar-link sidebar-link--user" id="sidebar-user" style="display:none;">
+          <div class="sidebar-avatar" id="sidebar-avatar">U</div>
+          <span id="sidebar-username">Mi perfil</span>
+        </a>
+      </nav>
+      <div class="sidebar-search">
+        <div class="sidebar-search-input">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <input type="text" placeholder="Buscar..." aria-label="Buscar noticias">
+          <span class="search-shortcut">/</span>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="page-header">
+        <p class="page-header__date"></p>
+        <h1 class="page-header__title">Multimedia</h1>
+      </header>
+
+      <!-- Videos (Fase 3 — YouTube API) -->
+      <section class="category-section" aria-label="Videos">
+        <div class="section-header">
+          <h2>Videos</h2>
+        </div>
+
+        <!-- Selector de categorías de video -->
+        <div class="video-categories" id="video-categories">
+          <button class="video-cat-btn active" data-cat="Tecnología">Tecnología</button>
+          <button class="video-cat-btn" data-cat="Deportes">Deportes</button>
+          <button class="video-cat-btn" data-cat="Ciencia">Ciencia</button>
+          <button class="video-cat-btn" data-cat="Cultura">Cultura</button>
+          <button class="video-cat-btn" data-cat="Internacional">Internacional</button>
+          <button class="video-cat-btn" data-cat="Economía">Economía</button>
+          <button class="video-cat-btn" data-cat="Nacional">Nacional</button>
+        </div>
+
+        <!-- Grilla de videos — se puebla con JS -->
+        <div class="videos-grid" id="videos-grid">
+          <!-- Renderer.videoSkeleton() × 6 mientras carga -->
+        </div>
+      </section>
+
+      <!-- Modal de video — se inyecta con JS cuando se abre -->
+      <div id="video-modal-container"></div>
+
+      <!-- Photos -->
+      <section class="category-section" aria-label="Galería fotográfica">
+        <div class="section-header">
+          <h2>Galería fotográfica</h2>
+        </div>
+        <div class="photo-grid">
+          <div class="photo-item"><img src="https://picsum.photos/seed/photo1/400/400" alt="Amanecer en la Sierra Nevada" loading="lazy"></div>
+          <div class="photo-item"><img src="https://picsum.photos/seed/photo2/400/400" alt="Carnaval de Barranquilla" loading="lazy"></div>
+          <div class="photo-item"><img src="https://picsum.photos/seed/photo3/400/400" alt="Laboratorio de biotecnología" loading="lazy"></div>
+          <div class="photo-item"><img src="https://picsum.photos/seed/photo4/400/400" alt="Estadio El Campín" loading="lazy"></div>
+          <div class="photo-item"><img src="https://picsum.photos/seed/photo5/400/400" alt="Museo de Arte Moderno" loading="lazy"></div>
+          <div class="photo-item"><img src="https://picsum.photos/seed/photo6/400/400" alt="Parque Natural Tayrona" loading="lazy"></div>
+          <div class="photo-item"><img src="https://picsum.photos/seed/photo7/400/400" alt="Congreso de la República" loading="lazy"></div>
+          <div class="photo-item"><img src="https://picsum.photos/seed/photo8/400/400" alt="Festival de música electrónica" loading="lazy"></div>
+        </div>
+      </section>
+
+      <footer class="site-footer">
+        <p>© 2026 NEXUS — Proyecto académico. Todos los derechos reservados.</p>
+      </footer>
+    </main>
+  </div>
+
+  <!-- Firebase CDN (compat) -->
+  <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore-compat.js"></script>
+
+  <!-- Scripts del proyecto -->
+  <script src="assets/js/config.js"></script>
+  <script src="assets/js/firebase-config.js"></script>
+  <script src="assets/js/auth.js"></script>
+  <script src="assets/js/firestore.js"></script>
+  <script src="assets/js/mock-data.js"></script>
+  <script src="assets/js/cache.js"></script>
+  <script src="assets/js/guardian-api.js"></script>
+  <script src="assets/js/youtube-api.js"></script>
+  <script src="assets/js/ui-renderer.js"></script>
+  <script src="assets/js/carousel.js"></script>
+  <script src="assets/js/main.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      setDynamicDate();
+
+      /* ── YouTube Videos — Fase 3 ── */
+
+      const videosGrid     = document.getElementById('videos-grid');
+      const categoriesWrap = document.getElementById('video-categories');
+      const modalContainer = document.getElementById('video-modal-container');
+
+      if (!videosGrid || !categoriesWrap) return;
+
+      // Estado interno de videos cargados (para el modal)
+      let _videosActuales = [];
+
+      /**
+       * Muestra skeleton loaders en la grilla de videos.
+       */
+      function mostrarSkeletonsVideo() {
+        if (typeof Renderer !== 'undefined') {
+          let html = '';
+          for (let i = 0; i < 6; i++) html += Renderer.videoSkeleton();
+          videosGrid.innerHTML = html;
+        }
+      }
+
+      /**
+       * Carga videos de una categoría desde YouTube.
+       * @param {string} categoria — Nombre de categoría
+       */
+      async function cargarVideosCategoria(categoria) {
+        mostrarSkeletonsVideo();
+        _videosActuales = [];
+
+        try {
+          if (typeof YouTubeAPI !== 'undefined') {
+            _videosActuales = await YouTubeAPI.buscarPorCategoria(categoria);
+          }
+        } catch (e) {
+          console.warn('[Multimedia] Error cargando videos:', e);
+        }
+
+        if (_videosActuales.length && typeof Renderer !== 'undefined') {
+          videosGrid.innerHTML = _videosActuales
+            .map(v => Renderer.videoCard(v))
+            .join('');
+          // Vincular clics a las cards
+          vincularClicsVideo();
+        } else if (typeof Renderer !== 'undefined') {
+          videosGrid.innerHTML = Renderer.videoErrorState();
+        }
+      }
+
+      /**
+       * Vincula evento clic + keyboard a cada video-card.
+       */
+      function vincularClicsVideo() {
+        videosGrid.querySelectorAll('.video-card').forEach(card => {
+          const handler = () => {
+            const videoId = card.dataset.videoId;
+            const video = _videosActuales.find(v => v.id === videoId);
+            if (video) abrirModalVideo(video);
+          };
+          card.addEventListener('click', handler);
+          card.addEventListener('keydown', e => {
+            if (e.key === 'Enter' || e.key === ' ') {
+              e.preventDefault();
+              handler();
+            }
+          });
+        });
+      }
+
+      /**
+       * Abre el modal de video.
+       * @param {Object} video — Video normalizado
+       */
+      function abrirModalVideo(video) {
+        if (!modalContainer || typeof Renderer === 'undefined') return;
+
+        modalContainer.innerHTML = Renderer.videoModal(video);
+        const overlay = document.getElementById('video-modal-overlay');
+        if (!overlay) return;
+
+        // Forzar reflow para que la transición funcione
+        void overlay.offsetWidth;
+        overlay.classList.add('active');
+
+        // Cerrar con botón ×
+        const closeBtn = document.getElementById('video-modal-close');
+        if (closeBtn) closeBtn.addEventListener('click', cerrarModalVideo);
+
+        // Cerrar al hacer clic en el overlay (fuera del box)
+        overlay.addEventListener('click', (e) => {
+          if (e.target === overlay) cerrarModalVideo();
+        });
+
+        // Cerrar con Escape
+        document.addEventListener('keydown', _escapeHandler);
+
+        // Prevenir scroll del body
+        document.body.style.overflow = 'hidden';
+      }
+
+      /**
+       * Cierra el modal de video.
+       */
+      function cerrarModalVideo() {
+        const overlay = document.getElementById('video-modal-overlay');
+        if (overlay) {
+          overlay.classList.remove('active');
+          // Esperar la transición antes de eliminar el DOM
+          setTimeout(() => {
+            if (modalContainer) modalContainer.innerHTML = '';
+          }, 300);
+        }
+        document.removeEventListener('keydown', _escapeHandler);
+        document.body.style.overflow = '';
+      }
+
+      /**
+       * Handler de Escape para cerrar modal.
+       */
+      function _escapeHandler(e) {
+        if (e.key === 'Escape') cerrarModalVideo();
+      }
+
+      /* ── Event: Cambio de categoría ── */
+      categoriesWrap.addEventListener('click', (e) => {
+        const btn = e.target.closest('.video-cat-btn');
+        if (!btn) return;
+
+        // Marcar activo
+        categoriesWrap.querySelectorAll('.video-cat-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+
+        // Cargar categoría
+        cargarVideosCategoria(btn.dataset.cat);
+      });
+
+      /* ── Carga inicial: primera categoría activa ── */
+      const primeraCategoria = categoriesWrap.querySelector('.video-cat-btn.active');
+      if (primeraCategoria) {
+        cargarVideosCategoria(primeraCategoria.dataset.cat);
+      }
+    });
+  </script>
+</body>
+</html>
+

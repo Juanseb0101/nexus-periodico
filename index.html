@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="NEXUS — Tu periódico digital académico. Noticias de Colombia y el mundo en tiempo real.">
+  <title>NEXUS — Inicio</title>
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/components.css">
+  <link rel="stylesheet" href="assets/css/responsive.css">
+</head>
+<body>
+  <div class="app">
+
+    <!-- Hamburger (mobile) -->
+    <button class="hamburger" aria-label="Menú"><span></span></button>
+    <div class="sidebar-overlay"></div>
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar" role="navigation" aria-label="Navegación principal">
+      <a href="index.html" class="sidebar-logo">
+        <span class="logo-icon"><span>N</span></span>
+        NEXUS
+      </a>
+
+      <nav class="sidebar-nav">
+        <span class="sidebar-section-label">Menú</span>
+        <a href="index.html" class="sidebar-link active" data-page="index">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+          Inicio
+        </a>
+        <a href="multimedia.html" class="sidebar-link" data-page="multimedia">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2" ry="2"/></svg>
+          Multimedia
+        </a>
+        <a href="suscripcion.html" class="sidebar-link" data-page="suscripcion">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg>
+          Suscripción
+        </a>
+
+        <span class="sidebar-section-label">Secciones</span>
+        <a href="categoria.html?cat=Nacional" class="sidebar-link" data-page="categoria">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          Nacional
+        </a>
+        <a href="categoria.html?cat=Internacional" class="sidebar-link" data-page="categoria">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 014 10 15.3 15.3 0 01-4 10 15.3 15.3 0 01-4-10 15.3 15.3 0 014-10z"/></svg>
+          Internacional
+        </a>
+        <a href="categoria.html?cat=Política" class="sidebar-link" data-page="categoria">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"/><path d="M16 7V5a4 4 0 00-8 0v2"/></svg>
+          Política
+        </a>
+        <a href="categoria.html?cat=Tecnología" class="sidebar-link" data-page="categoria">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+          Tecnología
+        </a>
+        <a href="categoria.html?cat=Deportes" class="sidebar-link" data-page="categoria">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 000 20 14.5 14.5 0 000-20"/><path d="M2 12h20"/></svg>
+          Deportes
+        </a>
+        <a href="categoria.html?cat=Cultura" class="sidebar-link" data-page="categoria">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 014 4v14a3 3 0 00-3-3H2z"/><path d="M22 3h-6a4 4 0 00-4 4v14a3 3 0 013-3h7z"/></svg>
+          Cultura
+        </a>
+        <a href="categoria.html?cat=Ciencia" class="sidebar-link" data-page="categoria">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3v12l-3 3h12l-3-3V3"/><line x1="9" y1="3" x2="15" y2="3"/><circle cx="12" cy="19" r="1"/></svg>
+          Ciencia
+        </a>
+        <a href="categoria.html?cat=Opinión" class="sidebar-link" data-page="categoria">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
+          Opinión
+        </a>
+
+        <span class="sidebar-section-label">Cuenta</span>
+        <a href="auth.html" class="sidebar-link" data-page="auth">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+          Iniciar sesión
+        </a>
+        <!-- Estado autenticado -->
+        <a href="perfil.html" class="sidebar-link sidebar-link--user" id="sidebar-user" style="display:none;">
+          <div class="sidebar-avatar" id="sidebar-avatar">U</div>
+          <span id="sidebar-username">Mi perfil</span>
+        </a>
+      </nav>
+
+      <div class="sidebar-search">
+        <div class="sidebar-search-input">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <input type="text" placeholder="Buscar..." aria-label="Buscar noticias">
+          <span class="search-shortcut">/</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+      <!-- Header -->
+      <header class="page-header">
+        <p class="page-header__date"></p>
+        <h1 class="page-header__title">Últimas noticias</h1>
+      </header>
+
+      <!-- Ticker -->
+      <div class="ticker" role="marquee" aria-label="Titulares recientes">
+        <div class="ticker-track"></div>
+      </div>
+
+      <!-- Carrusel principal -->
+      <section style="padding-top: 2rem;" aria-label="Noticias destacadas">
+        <div class="container" style="padding:0 2.5rem; margin-bottom: 0.75rem;">
+          <div class="section-header">
+            <h2>Destacadas</h2>
+            <a href="categoria.html">Ver todas →</a>
+          </div>
+        </div>
+        <div class="carousel" id="carousel-principal"></div>
+      </section>
+
+      <!-- Secciones de categorías -->
+      <section class="category-section" aria-label="Tecnología">
+        <div class="section-header">
+          <h2>Tecnología</h2>
+          <a href="categoria.html?cat=Tecnología">Ver más →</a>
+        </div>
+        <div class="carousel carousel--category" id="carousel-tech"></div>
+      </section>
+
+      <section class="category-section" aria-label="Deportes">
+        <div class="section-header">
+          <h2>Deportes</h2>
+          <a href="categoria.html?cat=Deportes">Ver más →</a>
+        </div>
+        <div class="carousel carousel--category" id="carousel-sports"></div>
+      </section>
+
+      <section class="category-section" aria-label="Ciencia">
+        <div class="section-header">
+          <h2>Ciencia</h2>
+          <a href="categoria.html?cat=Ciencia">Ver más →</a>
+        </div>
+        <div class="carousel carousel--category" id="carousel-science"></div>
+      </section>
+
+      <section class="category-section" aria-label="Cultura">
+        <div class="section-header">
+          <h2>Cultura</h2>
+          <a href="categoria.html?cat=Cultura">Ver más →</a>
+        </div>
+        <div class="carousel carousel--category" id="carousel-culture"></div>
+      </section>
+
+      <!-- Newsletter -->
+      <section class="newsletter" aria-label="Suscripción al boletín">
+        <h2>Boletín NEXUS</h2>
+        <p>Recibe las noticias más importantes directamente en tu correo, una vez por semana.</p>
+        <form class="newsletter-form">
+          <input type="email" placeholder="Tu correo electrónico" required aria-label="Correo electrónico">
+          <button type="submit">Suscribirse</button>
+        </form>
+      </section>
+
+      <footer class="site-footer">
+        <p>© 2026 NEXUS — Proyecto académico. Todos los derechos reservados.</p>
+      </footer>
+
+    </main>
+  </div>
+
+  <!-- Firebase CDN (compat) -->
+  <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore-compat.js"></script>
+
+  <!-- Scripts del proyecto -->
+  <script src="assets/js/config.js"></script>
+  <script src="assets/js/firebase-config.js"></script>
+  <script src="assets/js/auth.js"></script>
+  <script src="assets/js/firestore.js"></script>
+  <script src="assets/js/mock-data.js"></script>
+  <script src="assets/js/cache.js"></script>
+  <script src="assets/js/guardian-api.js"></script>
+  <script src="assets/js/ui-renderer.js"></script>
+  <script src="assets/js/carousel.js"></script>
+  <script src="assets/js/main.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', async () => {
+      setDynamicDate();
+
+      // 1. Cargar portada con API real (skeleton loaders)
+      await cargarPortada();
+
+      // 2. Cargar secciones de categorías en paralelo
+      await cargarSeccionesCategorias();
+
+      // 3. Inicializar ticker con titulares reales
+      await initTicker();
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="NEXUS — Inicia sesión o crea tu cuenta.">
+  <title>NEXUS — Iniciar sesión</title>
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/components.css">
+  <link rel="stylesheet" href="assets/css/responsive.css">
+</head>
+<body>
+  <div class="app">
+
+    <button class="hamburger" aria-label="Menú"><span></span></button>
+    <div class="sidebar-overlay"></div>
+
+    <aside class="sidebar" role="navigation" aria-label="Navegación principal">
+      <a href="index.html" class="sidebar-logo">
+        <span class="logo-icon"><span>N</span></span>
+        NEXUS
+      </a>
+      <nav class="sidebar-nav">
+        <span class="sidebar-section-label">Menú</span>
+        <a href="index.html" class="sidebar-link" data-page="index">Inicio</a>
+        <a href="multimedia.html" class="sidebar-link" data-page="multimedia">Multimedia</a>
+        <a href="suscripcion.html" class="sidebar-link" data-page="suscripcion">Suscripción</a>
+        <span class="sidebar-section-label">Secciones</span>
+        <a href="categoria.html?cat=Internacional" class="sidebar-link">Internacional</a>
+        <a href="categoria.html?cat=Política" class="sidebar-link">Política</a>
+        <a href="categoria.html?cat=Tecnología" class="sidebar-link">Tecnología</a>
+        <a href="categoria.html?cat=Deportes" class="sidebar-link">Deportes</a>
+        <a href="categoria.html?cat=Cultura" class="sidebar-link">Cultura</a>
+        <a href="categoria.html?cat=Ciencia" class="sidebar-link">Ciencia</a>
+        <a href="categoria.html?cat=Opinión" class="sidebar-link">Opinión</a>
+        <span class="sidebar-section-label">Cuenta</span>
+        <a href="auth.html" class="sidebar-link active" data-page="auth">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+          Iniciar sesión
+        </a>
+        <!-- Estado autenticado (oculto por defecto) -->
+        <a href="perfil.html" class="sidebar-link sidebar-link--user" id="sidebar-user" style="display:none;">
+          <div class="sidebar-avatar" id="sidebar-avatar">U</div>
+          <span id="sidebar-username">Mi perfil</span>
+        </a>
+      </nav>
+      <div class="sidebar-search">
+        <div class="sidebar-search-input">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <input type="text" placeholder="Buscar..." aria-label="Buscar noticias">
+          <span class="search-shortcut">/</span>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="page-header" style="text-align:center;">
+        <h1 class="page-header__title">Bienvenido a NEXUS</h1>
+      </header>
+
+      <div class="auth-container">
+        <div class="auth-toggle">
+          <button class="active" data-tab="login">Iniciar sesión</button>
+          <button data-tab="register">Crear cuenta</button>
+        </div>
+
+        <!-- Login -->
+        <form id="login-form">
+          <div class="auth-error" id="login-error" style="display:none;"></div>
+          <div class="form-group">
+            <label for="login-email">Correo electrónico</label>
+            <input type="email" id="login-email" placeholder="tu@correo.com" required>
+          </div>
+          <div class="form-group">
+            <label for="login-password">Contraseña</label>
+            <input type="password" id="login-password" placeholder="••••••••" required>
+          </div>
+          <button type="submit" class="btn btn-primary" style="width:100%; margin-top:0.5rem;">Iniciar sesión</button>
+          <p class="auth-recover-link">
+            <a href="#" id="show-recover">¿Olvidaste tu contraseña?</a>
+          </p>
+        </form>
+
+        <!-- Recuperar contraseña (oculto) -->
+        <form id="recover-form" style="display:none;">
+          <div class="auth-error" id="recover-error" style="display:none;"></div>
+          <p style="font-size:0.875rem; color:rgba(42,42,42,0.6); margin-bottom:1rem;">
+            Ingresa tu correo y te enviaremos un enlace para restablecer tu contraseña.
+          </p>
+          <div class="form-group">
+            <label for="recover-email">Correo electrónico</label>
+            <input type="email" id="recover-email" placeholder="tu@correo.com" required>
+          </div>
+          <button type="submit" class="btn btn-primary" style="width:100%; margin-top:0.5rem;">Enviar enlace</button>
+          <p class="auth-recover-link">
+            <a href="#" id="back-to-login">← Volver a iniciar sesión</a>
+          </p>
+        </form>
+
+        <!-- Register (hidden) -->
+        <form id="register-form" style="display:none;">
+          <div class="auth-error" id="reg-error" style="display:none;"></div>
+          <div class="form-group">
+            <label for="reg-nombre">Nombre completo</label>
+            <input type="text" id="reg-nombre" placeholder="Tu nombre" required>
+          </div>
+          <div class="form-group">
+            <label for="reg-email">Correo electrónico</label>
+            <input type="email" id="reg-email" placeholder="tu@correo.com" required>
+          </div>
+          <div class="form-group">
+            <label for="reg-password">Contraseña</label>
+            <input type="password" id="reg-password" placeholder="Mínimo 6 caracteres" required minlength="6">
+          </div>
+          <div class="form-group">
+            <label for="reg-confirm">Confirmar contraseña</label>
+            <input type="password" id="reg-confirm" placeholder="Repite tu contraseña" required minlength="6">
+          </div>
+          <button type="submit" class="btn btn-primary" style="width:100%; margin-top:0.5rem;">Crear cuenta</button>
+        </form>
+
+        <div class="auth-divider">o continúa con</div>
+
+        <div class="oauth-buttons">
+          <button class="oauth-btn" type="button" id="btn-google">
+            <svg width="18" height="18" viewBox="0 0 24 24"><path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92a5.06 5.06 0 01-2.2 3.32v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.1z" fill="#4285F4"/><path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/><path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z" fill="#FBBC05"/><path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/></svg>
+            Continuar con Google
+          </button>
+        </div>
+
+        <p class="auth-footer">
+          ¿Necesitas ayuda? <a href="#">Contactar soporte</a>
+        </p>
+      </div>
+
+      <footer class="site-footer">
+        <p>© 2026 NEXUS — Proyecto académico. Todos los derechos reservados.</p>
+      </footer>
+    </main>
+  </div>
+
+  <!-- Firebase CDN (compat) -->
+  <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore-compat.js"></script>
+
+  <!-- Scripts del proyecto -->
+  <script src="assets/js/config.js"></script>
+  <script src="assets/js/firebase-config.js"></script>
+  <script src="assets/js/auth.js"></script>
+  <script src="assets/js/firestore.js"></script>
+  <script src="assets/js/mock-data.js"></script>
+  <script src="assets/js/main.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+
+      /* ── Redirección si ya está autenticado ── */
+      fbAuth.onAuthStateChanged((user) => {
+        if (user) {
+          window.location.href = 'perfil.html';
+        }
+      });
+
+      /* ── Toggle Login / Registro ── */
+      const toggleBtns   = document.querySelectorAll('.auth-toggle button');
+      const loginForm    = document.getElementById('login-form');
+      const registerForm = document.getElementById('register-form');
+      const recoverForm  = document.getElementById('recover-form');
+
+      toggleBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          toggleBtns.forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+
+          // Limpiar errores y campos
+          document.querySelectorAll('.auth-error').forEach(e => {
+            e.style.display = 'none';
+            e.textContent = '';
+            e.className = 'auth-error';
+          });
+
+          if (btn.dataset.tab === 'login') {
+            loginForm.style.display = 'block';
+            registerForm.style.display = 'none';
+            recoverForm.style.display = 'none';
+          } else {
+            loginForm.style.display = 'none';
+            registerForm.style.display = 'block';
+            recoverForm.style.display = 'none';
+          }
+        });
+      });
+
+      /* ── Login form ── */
+      loginForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const email = document.getElementById('login-email').value.trim();
+        const pass  = document.getElementById('login-password').value;
+        if (email && pass) {
+          await Auth.iniciarSesion(email, pass);
+        }
+      });
+
+      /* ── Register form ── */
+      registerForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const nombre  = document.getElementById('reg-nombre').value.trim();
+        const email   = document.getElementById('reg-email').value.trim();
+        const pass    = document.getElementById('reg-password').value;
+        const confirm = document.getElementById('reg-confirm').value;
+
+        // Validar que las contraseñas coincidan
+        if (pass !== confirm) {
+          const errEl = document.getElementById('reg-error');
+          if (errEl) {
+            errEl.textContent = 'Las contraseñas no coinciden.';
+            errEl.style.display = 'block';
+          }
+          return;
+        }
+
+        if (nombre && email && pass) {
+          await Auth.registrar(nombre, email, pass);
+        }
+      });
+
+      /* ── Google Sign-In ── */
+      const btnGoogle = document.getElementById('btn-google');
+      if (btnGoogle) {
+        btnGoogle.addEventListener('click', () => {
+          Auth.iniciarSesionGoogle();
+        });
+      }
+
+      /* ── Mostrar formulario de recuperación ── */
+      const showRecover = document.getElementById('show-recover');
+      if (showRecover) {
+        showRecover.addEventListener('click', (e) => {
+          e.preventDefault();
+          loginForm.style.display = 'none';
+          recoverForm.style.display = 'block';
+        });
+      }
+
+      /* ── Volver a login desde recuperación ── */
+      const backToLogin = document.getElementById('back-to-login');
+      if (backToLogin) {
+        backToLogin.addEventListener('click', (e) => {
+          e.preventDefault();
+          recoverForm.style.display = 'none';
+          loginForm.style.display = 'block';
+          // Limpiar mensajes
+          const recErr = document.getElementById('recover-error');
+          if (recErr) {
+            recErr.style.display = 'none';
+            recErr.textContent = '';
+            recErr.className = 'auth-error';
+          }
+        });
+      }
+
+      /* ── Recover form ── */
+      recoverForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const email = document.getElementById('recover-email').value.trim();
+        if (email) {
+          await Auth.recuperarPassword(email);
+        }
+      });
+    });
+  </script>
+</body>
+</html>

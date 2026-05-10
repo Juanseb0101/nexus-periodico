@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="NEXUS — Tu perfil y artículos guardados.">
+  <title>NEXUS — Mi perfil</title>
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/components.css">
+  <link rel="stylesheet" href="assets/css/responsive.css">
+</head>
+<body>
+  <div class="app">
+
+    <button class="hamburger" aria-label="Menú"><span></span></button>
+    <div class="sidebar-overlay"></div>
+
+    <aside class="sidebar" role="navigation" aria-label="Navegación principal">
+      <a href="index.html" class="sidebar-logo">
+        <span class="logo-icon"><span>N</span></span>
+        NEXUS
+      </a>
+      <nav class="sidebar-nav">
+        <span class="sidebar-section-label">Menú</span>
+        <a href="index.html" class="sidebar-link" data-page="index">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+          Inicio
+        </a>
+        <a href="multimedia.html" class="sidebar-link" data-page="multimedia">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2" ry="2"/></svg>
+          Multimedia
+        </a>
+        <a href="suscripcion.html" class="sidebar-link" data-page="suscripcion">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg>
+          Suscripción
+        </a>
+        <span class="sidebar-section-label">Secciones</span>
+        <a href="categoria.html?cat=Internacional" class="sidebar-link">Internacional</a>
+        <a href="categoria.html?cat=Política" class="sidebar-link">Política</a>
+        <a href="categoria.html?cat=Tecnología" class="sidebar-link">Tecnología</a>
+        <a href="categoria.html?cat=Deportes" class="sidebar-link">Deportes</a>
+        <a href="categoria.html?cat=Cultura" class="sidebar-link">Cultura</a>
+        <a href="categoria.html?cat=Ciencia" class="sidebar-link">Ciencia</a>
+        <a href="categoria.html?cat=Opinión" class="sidebar-link">Opinión</a>
+        <span class="sidebar-section-label">Cuenta</span>
+        <a href="auth.html" class="sidebar-link" data-page="auth">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+          Iniciar sesión
+        </a>
+        <!-- Estado autenticado -->
+        <a href="perfil.html" class="sidebar-link sidebar-link--user active" id="sidebar-user" style="display:none;">
+          <div class="sidebar-avatar" id="sidebar-avatar">U</div>
+          <span id="sidebar-username">Mi perfil</span>
+        </a>
+      </nav>
+      <div class="sidebar-search">
+        <div class="sidebar-search-input">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <input type="text" placeholder="Buscar..." aria-label="Buscar noticias">
+          <span class="search-shortcut">/</span>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="page-header">
+        <h1 class="page-header__title">Mi perfil</h1>
+      </header>
+
+      <!-- Sección 1: Datos del usuario -->
+      <section class="perfil-section" style="padding: 0 2.5rem 2rem;">
+        <div class="perfil-card" id="perfil-card">
+          <!-- Se puebla con JS -->
+          <div class="skeleton-article" style="padding:2rem;">
+            <div class="skeleton skeleton--avatar" style="width:72px; height:72px; border-radius:50%; margin:0 auto 1rem;"></div>
+            <div class="skeleton skeleton--title" style="width:50%; margin:0 auto 0.5rem;"></div>
+            <div class="skeleton skeleton--text-line" style="width:30%; margin:0 auto;"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Sección 2: Artículos guardados -->
+      <section class="perfil-section" style="padding: 0 2.5rem 2rem;">
+        <h2 class="perfil-section-title">Guardados</h2>
+        <div class="guardados-grid" id="guardados-grid">
+          <!-- Se puebla con JS -->
+        </div>
+      </section>
+
+      <!-- Sección 3: Plan actual -->
+      <section class="perfil-section" style="padding: 0 2.5rem 3rem;">
+        <div class="perfil-plan-card" id="perfil-plan-card">
+          <!-- Se puebla con JS -->
+        </div>
+      </section>
+
+      <footer class="site-footer">
+        <p>© 2026 NEXUS — Proyecto académico. Todos los derechos reservados.</p>
+      </footer>
+    </main>
+  </div>
+
+  <!-- Firebase CDN (compat) -->
+  <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore-compat.js"></script>
+
+  <!-- Scripts del proyecto -->
+  <script src="assets/js/config.js"></script>
+  <script src="assets/js/firebase-config.js"></script>
+  <script src="assets/js/auth.js"></script>
+  <script src="assets/js/firestore.js"></script>
+  <script src="assets/js/mock-data.js"></script>
+  <script src="assets/js/cache.js"></script>
+  <script src="assets/js/guardian-api.js"></script>
+  <script src="assets/js/ui-renderer.js"></script>
+  <script src="assets/js/main.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+
+      /* ── Protección de ruta ── */
+      fbAuth.onAuthStateChanged(async (user) => {
+        if (!user) {
+          window.location.href = 'auth.html';
+          return;
+        }
+        await cargarPerfil(user);
+      });
+
+      /**
+       * Carga y renderiza la información del perfil.
+       */
+      async function cargarPerfil(user) {
+        // 1. Datos del usuario
+        const perfilData = await Firestore.obtenerPerfil(user.uid);
+        renderizarDatosUsuario(user, perfilData);
+
+        // 2. Artículos guardados
+        await cargarGuardados(user.uid);
+
+        // 3. Plan actual
+        renderizarPlan(perfilData);
+      }
+
+      /**
+       * Renderiza la card de datos del usuario.
+       */
+      function renderizarDatosUsuario(user, perfilData) {
+        const card = document.getElementById('perfil-card');
+        if (!card) return;
+
+        const nombre = user.displayName || perfilData?.nombre || 'Usuario';
+        const email  = user.email || perfilData?.email || '';
+        const plan   = perfilData?.plan || 'gratuito';
+        const fecha  = perfilData?.fechaRegistro
+          ? new Date(perfilData.fechaRegistro).toLocaleDateString('es-CO', {
+              year: 'numeric', month: 'long', day: 'numeric'
+            })
+          : 'Reciente';
+        const inicial = (nombre[0] || 'U').toUpperCase();
+
+        const planLabel = {
+          'gratuito': 'Gratuito',
+          'premium':  'Premium',
+          'anual':    'Anual'
+        }[plan] || 'Gratuito';
+
+        card.innerHTML = `
+          <div class="perfil-card-inner">
+            <div class="perfil-avatar-grande">${inicial}</div>
+            <h2 class="perfil-nombre">${nombre}</h2>
+            <p class="perfil-email">${email}</p>
+            <div class="perfil-meta">
+              <span class="perfil-plan-badge perfil-plan-badge--${plan}">${planLabel}</span>
+              <a href="suscripcion.html" class="perfil-plan-link">Actualizar plan →</a>
+            </div>
+            <p class="perfil-desde">Miembro desde ${fecha}</p>
+            <button class="btn btn-outline perfil-btn-logout" id="btn-logout">Cerrar sesión</button>
+          </div>
+        `;
+
+        // Vincular botón cerrar sesión
+        const btnLogout = document.getElementById('btn-logout');
+        if (btnLogout) {
+          btnLogout.addEventListener('click', () => Auth.cerrarSesion());
+        }
+      }
+
+      /**
+       * Carga y renderiza los artículos guardados.
+       */
+      async function cargarGuardados(userId) {
+        const grid = document.getElementById('guardados-grid');
+        if (!grid) return;
+
+        // Skeleton mientras carga
+        if (typeof Renderer !== 'undefined') {
+          Renderer.loadingState(grid, 3, 'card');
+        }
+
+        const guardados = await Firestore.obtenerGuardados(userId);
+
+        if (!guardados.length) {
+          grid.innerHTML = `
+            <div class="perfil-empty-state">
+              <span class="perfil-empty-icon">♡</span>
+              <p>Aún no has guardado ningún artículo</p>
+              <a href="index.html" class="btn btn-primary">Explorar noticias →</a>
+            </div>
+          `;
+          return;
+        }
+
+        grid.innerHTML = guardados.map(art => {
+          const cardHTML = typeof Renderer !== 'undefined'
+            ? Renderer.articleCard(art, false)
+            : `<div class="card"><div class="card-body"><h4>${art.titulo}</h4></div></div>`;
+
+          // Envolver en contenedor con botón eliminar
+          return `
+            <div class="guardado-item" data-article-id="${art.id}">
+              <button class="btn-eliminar-guardado" aria-label="Eliminar de guardados" title="Eliminar">&times;</button>
+              ${cardHTML}
+            </div>
+          `;
+        }).join('');
+
+        // Vincular botones de eliminar
+        grid.querySelectorAll('.btn-eliminar-guardado').forEach(btn => {
+          btn.addEventListener('click', async (e) => {
+            e.preventDefault();
+            e.stopPropagation();
+            const item = btn.closest('.guardado-item');
+            const articleId = item?.dataset.articleId;
+            if (!articleId) return;
+
+            // Animación de salida
+            item.style.opacity = '0';
+            item.style.transform = 'scale(0.95)';
+
+            const result = await Firestore.eliminarArticulo(userId, articleId);
+            if (result.exito) {
+              setTimeout(() => {
+                item.remove();
+                // Si no quedan guardados, mostrar estado vacío
+                if (!grid.querySelector('.guardado-item')) {
+                  grid.innerHTML = `
+                    <div class="perfil-empty-state">
+                      <span class="perfil-empty-icon">♡</span>
+                      <p>Aún no has guardado ningún artículo</p>
+                      <a href="index.html" class="btn btn-primary">Explorar noticias →</a>
+                    </div>
+                  `;
+                }
+              }, 300);
+            }
+          });
+        });
+      }
+
+      /**
+       * Renderiza la card del plan actual.
+       */
+      function renderizarPlan(perfilData) {
+        const container = document.getElementById('perfil-plan-card');
+        if (!container) return;
+
+        const plan = perfilData?.plan || 'gratuito';
+
+        if (plan === 'gratuito') {
+          container.innerHTML = `
+            <div class="perfil-plan-promo">
+              <h3>Mejora tu experiencia con Premium</h3>
+              <ul class="plan-features">
+                <li>Artículos ilimitados</li>
+                <li>Contenido exclusivo y análisis</li>
+                <li>Sin publicidad</li>
+                <li>Acceso anticipado a reportajes</li>
+                <li>Boletín diario personalizado</li>
+              </ul>
+              <a href="suscripcion.html" class="btn btn-primary" style="margin-top:1rem;">Suscríbete por $9/mes →</a>
+            </div>
+          `;
+        } else {
+          const planLabel = plan === 'premium' ? 'Premium' : 'Anual';
+          container.innerHTML = `
+            <div class="perfil-plan-promo perfil-plan-promo--active">
+              <h3>Plan ${planLabel} activo</h3>
+              <ul class="plan-features">
+                <li>Artículos ilimitados</li>
+                <li>Contenido exclusivo y análisis</li>
+                <li>Sin publicidad</li>
+                <li>Acceso anticipado a reportajes</li>
+                ${plan === 'anual' ? '<li>Descarga de ediciones PDF</li><li>Eventos exclusivos virtuales</li>' : ''}
+              </ul>
+              <a href="suscripcion.html" class="btn btn-outline" style="margin-top:1rem;">Gestionar plan</a>
+            </div>
+          `;
+        }
+      }
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="NEXUS — Buscar noticias.">
+  <title>NEXUS — Buscar</title>
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/components.css">
+  <link rel="stylesheet" href="assets/css/responsive.css">
+</head>
+<body>
+  <div class="app">
+
+    <button class="hamburger" aria-label="Menú"><span></span></button>
+    <div class="sidebar-overlay"></div>
+
+    <aside class="sidebar" role="navigation" aria-label="Navegación principal">
+      <a href="index.html" class="sidebar-logo">
+        <span class="logo-icon"><span>N</span></span>
+        NEXUS
+      </a>
+      <nav class="sidebar-nav">
+        <span class="sidebar-section-label">Menú</span>
+        <a href="index.html" class="sidebar-link" data-page="index">Inicio</a>
+        <a href="multimedia.html" class="sidebar-link" data-page="multimedia">Multimedia</a>
+        <a href="suscripcion.html" class="sidebar-link" data-page="suscripcion">Suscripción</a>
+        <span class="sidebar-section-label">Secciones</span>
+        <a href="categoria.html?cat=Internacional" class="sidebar-link">Internacional</a>
+        <a href="categoria.html?cat=Política" class="sidebar-link">Política</a>
+        <a href="categoria.html?cat=Tecnología" class="sidebar-link">Tecnología</a>
+        <a href="categoria.html?cat=Deportes" class="sidebar-link">Deportes</a>
+        <a href="categoria.html?cat=Cultura" class="sidebar-link">Cultura</a>
+        <a href="categoria.html?cat=Ciencia" class="sidebar-link">Ciencia</a>
+        <a href="categoria.html?cat=Opinión" class="sidebar-link">Opinión</a>
+        <span class="sidebar-section-label">Cuenta</span>
+        <a href="auth.html" class="sidebar-link" data-page="auth">Iniciar sesión</a>
+        <!-- Estado autenticado -->
+        <a href="perfil.html" class="sidebar-link sidebar-link--user" id="sidebar-user" style="display:none;">
+          <div class="sidebar-avatar" id="sidebar-avatar">U</div>
+          <span id="sidebar-username">Mi perfil</span>
+        </a>
+      </nav>
+      <div class="sidebar-search">
+        <div class="sidebar-search-input">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <input type="text" placeholder="Buscar..." aria-label="Buscar noticias">
+          <span class="search-shortcut">/</span>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main-content">
+
+      <section class="search-hero">
+        <h1>Buscar noticias</h1>
+        <form class="search-bar" id="search-form">
+          <input type="text" id="search-input" placeholder="Escribe tu búsqueda..." aria-label="Buscar" autofocus>
+          <button type="submit">Buscar</button>
+        </form>
+      </section>
+
+      <section class="search-results">
+        <p class="search-count" id="search-count"></p>
+        <div class="cards-grid" id="search-results-grid"></div>
+      </section>
+
+      <footer class="site-footer">
+        <p>© 2026 NEXUS — Proyecto académico. Todos los derechos reservados.</p>
+      </footer>
+    </main>
+  </div>
+
+  <!-- Firebase CDN (compat) -->
+  <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore-compat.js"></script>
+
+  <!-- Scripts del proyecto -->
+  <script src="assets/js/config.js"></script>
+  <script src="assets/js/firebase-config.js"></script>
+  <script src="assets/js/auth.js"></script>
+  <script src="assets/js/firestore.js"></script>
+  <script src="assets/js/mock-data.js"></script>
+  <script src="assets/js/cache.js"></script>
+  <script src="assets/js/guardian-api.js"></script>
+  <script src="assets/js/ui-renderer.js"></script>
+  <script src="assets/js/carousel.js"></script>
+  <script src="assets/js/main.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', async () => {
+      const params = new URLSearchParams(window.location.search);
+      const q = params.get('q') || '';
+      const input = document.getElementById('search-input');
+      const countEl = document.getElementById('search-count');
+
+      if (q) {
+        input.value = q;
+        await manejarBusqueda(q);
+      } else {
+        // Sin búsqueda: mostrar todas las noticias mock
+        renderCards('search-results-grid', NOTICIAS);
+        countEl.textContent = `Mostrando todas las noticias (${NOTICIAS.length})`;
+      }
+
+      document.getElementById('search-form').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const term = input.value.trim();
+        if (term) {
+          history.replaceState(null, '', `buscar.html?q=${encodeURIComponent(term)}`);
+          await manejarBusqueda(term);
+        }
+      });
+    });
+  </script>
+</body>
+</html>

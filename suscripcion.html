@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="NEXUS — Planes de suscripción para acceso premium.">
+  <title>NEXUS — Suscripción</title>
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/components.css">
+  <link rel="stylesheet" href="assets/css/responsive.css">
+</head>
+<body>
+  <div class="app">
+
+    <button class="hamburger" aria-label="Menú"><span></span></button>
+    <div class="sidebar-overlay"></div>
+
+    <aside class="sidebar" role="navigation" aria-label="Navegación principal">
+      <a href="index.html" class="sidebar-logo">
+        <span class="logo-icon"><span>N</span></span>
+        NEXUS
+      </a>
+      <nav class="sidebar-nav">
+        <span class="sidebar-section-label">Menú</span>
+        <a href="index.html" class="sidebar-link" data-page="index">Inicio</a>
+        <a href="multimedia.html" class="sidebar-link" data-page="multimedia">Multimedia</a>
+        <a href="suscripcion.html" class="sidebar-link active" data-page="suscripcion">Suscripción</a>
+        <span class="sidebar-section-label">Secciones</span>
+        <a href="categoria.html?cat=Internacional" class="sidebar-link">Internacional</a>
+        <a href="categoria.html?cat=Política" class="sidebar-link">Política</a>
+        <a href="categoria.html?cat=Tecnología" class="sidebar-link">Tecnología</a>
+        <a href="categoria.html?cat=Deportes" class="sidebar-link">Deportes</a>
+        <a href="categoria.html?cat=Cultura" class="sidebar-link">Cultura</a>
+        <a href="categoria.html?cat=Ciencia" class="sidebar-link">Ciencia</a>
+        <a href="categoria.html?cat=Opinión" class="sidebar-link">Opinión</a>
+        <span class="sidebar-section-label">Cuenta</span>
+        <a href="auth.html" class="sidebar-link" data-page="auth">Iniciar sesión</a>
+        <!-- Estado autenticado -->
+        <a href="perfil.html" class="sidebar-link sidebar-link--user" id="sidebar-user" style="display:none;">
+          <div class="sidebar-avatar" id="sidebar-avatar">U</div>
+          <span id="sidebar-username">Mi perfil</span>
+        </a>
+      </nav>
+      <div class="sidebar-search">
+        <div class="sidebar-search-input">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <input type="text" placeholder="Buscar..." aria-label="Buscar noticias">
+          <span class="search-shortcut">/</span>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="page-header" style="text-align:center;">
+        <h1 class="page-header__title">Elige tu plan</h1>
+        <p style="max-width:520px; margin:0.5rem auto 0; color:rgba(42,42,42,0.6); font-size:1rem;">Accede a contenido premium, análisis exclusivos y una experiencia sin publicidad.</p>
+      </header>
+
+      <section class="container" style="padding: 2rem 2.5rem 3rem;">
+        <div class="plans-grid">
+
+          <!-- Gratuito -->
+          <div class="plan-card">
+            <h3>Gratuito</h3>
+            <div class="plan-price">$0<span> /mes</span></div>
+            <p style="font-size:0.8125rem; color:rgba(42,42,42,0.55);">Para lectores ocasionales</p>
+            <ul class="plan-features">
+              <li>5 artículos al día</li>
+              <li>Acceso a secciones generales</li>
+              <li>Boletín semanal</li>
+              <li>Contenido multimedia básico</li>
+            </ul>
+            <a href="auth.html" class="btn btn-outline" style="width:100%; text-align:center;">Comenzar gratis</a>
+          </div>
+
+          <!-- Premium (featured) -->
+          <div class="plan-card featured">
+            <span class="badge">Más popular</span>
+            <h3>Premium</h3>
+            <div class="plan-price">$9<span> /mes</span></div>
+            <p style="font-size:0.8125rem; color:rgba(42,42,42,0.55);">Para lectores comprometidos</p>
+            <ul class="plan-features">
+              <li>Artículos ilimitados</li>
+              <li>Contenido exclusivo y análisis</li>
+              <li>Sin publicidad</li>
+              <li>Acceso anticipado a reportajes</li>
+              <li>Boletín diario personalizado</li>
+              <li>Comentarios y comunidad</li>
+            </ul>
+            <a href="auth.html" class="btn btn-primary" style="width:100%; text-align:center;">Suscribirse</a>
+          </div>
+
+          <!-- Anual -->
+          <div class="plan-card">
+            <h3>Anual</h3>
+            <div class="plan-price">$79<span> /año</span></div>
+            <p style="font-size:0.8125rem; color:rgba(42,42,42,0.55);">Ahorra 2 meses · $6.58/mes</p>
+            <ul class="plan-features">
+              <li>Todo lo de Premium</li>
+              <li>Descarga de ediciones PDF</li>
+              <li>Eventos exclusivos virtuales</li>
+              <li>Acceso a archivo histórico</li>
+              <li>Soporte prioritario</li>
+            </ul>
+            <a href="auth.html" class="btn btn-dark" style="width:100%; text-align:center;">Elegir anual</a>
+          </div>
+
+        </div>
+      </section>
+
+      <section class="newsletter" aria-label="Suscripción al boletín">
+        <h2>Boletín NEXUS</h2>
+        <p>Recibe las noticias más importantes directamente en tu correo, una vez por semana.</p>
+        <form class="newsletter-form">
+          <input type="email" placeholder="Tu correo electrónico" required aria-label="Correo electrónico">
+          <button type="submit">Suscribirse</button>
+        </form>
+      </section>
+
+      <footer class="site-footer">
+        <p>© 2026 NEXUS — Proyecto académico. Todos los derechos reservados.</p>
+      </footer>
+    </main>
+  </div>
+
+  <!-- Firebase CDN (compat) -->
+  <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore-compat.js"></script>
+
+  <!-- Scripts del proyecto -->
+  <script src="assets/js/config.js"></script>
+  <script src="assets/js/firebase-config.js"></script>
+  <script src="assets/js/auth.js"></script>
+  <script src="assets/js/firestore.js"></script>
+  <script src="assets/js/mock-data.js"></script>
+  <script src="assets/js/main.js"></script>
+</body>
+</html>

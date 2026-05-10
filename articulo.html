@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="NEXUS — Lectura de artículo.">
+  <title>NEXUS — Artículo</title>
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/components.css">
+  <link rel="stylesheet" href="assets/css/responsive.css">
+</head>
+<body>
+  <div class="app">
+
+    <button class="hamburger" aria-label="Menú"><span></span></button>
+    <div class="sidebar-overlay"></div>
+
+    <aside class="sidebar" role="navigation" aria-label="Navegación principal">
+      <a href="index.html" class="sidebar-logo">
+        <span class="logo-icon"><span>N</span></span>
+        NEXUS
+      </a>
+      <nav class="sidebar-nav">
+        <span class="sidebar-section-label">Menú</span>
+        <a href="index.html" class="sidebar-link" data-page="index">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+          Inicio
+        </a>
+        <a href="multimedia.html" class="sidebar-link" data-page="multimedia">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2" ry="2"/></svg>
+          Multimedia
+        </a>
+        <a href="suscripcion.html" class="sidebar-link" data-page="suscripcion">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg>
+          Suscripción
+        </a>
+        <span class="sidebar-section-label">Secciones</span>
+        <a href="categoria.html?cat=Internacional" class="sidebar-link">Internacional</a>
+        <a href="categoria.html?cat=Política" class="sidebar-link">Política</a>
+        <a href="categoria.html?cat=Tecnología" class="sidebar-link">Tecnología</a>
+        <a href="categoria.html?cat=Deportes" class="sidebar-link">Deportes</a>
+        <a href="categoria.html?cat=Cultura" class="sidebar-link">Cultura</a>
+        <a href="categoria.html?cat=Ciencia" class="sidebar-link">Ciencia</a>
+        <a href="categoria.html?cat=Opinión" class="sidebar-link">Opinión</a>
+        <span class="sidebar-section-label">Cuenta</span>
+        <a href="auth.html" class="sidebar-link" data-page="auth">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+          Iniciar sesión
+        </a>
+        <!-- Estado autenticado -->
+        <a href="perfil.html" class="sidebar-link sidebar-link--user" id="sidebar-user" style="display:none;">
+          <div class="sidebar-avatar" id="sidebar-avatar">U</div>
+          <span id="sidebar-username">Mi perfil</span>
+        </a>
+      </nav>
+      <div class="sidebar-search">
+        <div class="sidebar-search-input">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <input type="text" placeholder="Buscar..." aria-label="Buscar noticias">
+          <span class="search-shortcut">/</span>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main-content">
+
+      <nav class="breadcrumb" aria-label="Ruta de navegación" id="breadcrumb">
+        <a href="index.html">Inicio</a> <span>/</span>
+        <a href="#" id="breadcrumb-cat">Categoría</a> <span>/</span>
+        <span id="breadcrumb-title">Artículo</span>
+      </nav>
+
+      <header class="article-header" id="article-header"></header>
+
+      <!-- Botón guardar artículo (solo visible con sesión activa) -->
+      <div style="padding: 0 2.5rem; margin-bottom: 0.5rem;">
+        <button class="btn-guardar" id="btn-guardar" data-article-id="" aria-label="Guardar artículo" style="display:none;">
+          <span class="guardar-icon">♡</span>
+          <span class="guardar-texto">Guardar</span>
+        </button>
+      </div>
+
+      <div class="article-hero" id="article-hero"></div>
+
+      <div class="article-layout">
+        <article class="article-content">
+          <div class="article-body" id="article-body"></div>
+          <div id="article-video-container"></div>
+        </article>
+
+        <aside class="article-aside">
+          <div class="aside-block">
+            <h4>Artículos relacionados</h4>
+            <div id="related-articles"></div>
+          </div>
+
+          <div class="aside-block">
+            <h4>Compartir</h4>
+            <div class="share-buttons">
+              <button class="share-btn" id="share-twitter">Twitter</button>
+              <button class="share-btn" id="share-facebook">Facebook</button>
+              <button class="share-btn" id="share-copy">Copiar</button>
+            </div>
+          </div>
+
+          <div class="aside-block" style="background: var(--headline); border-color: transparent;">
+            <h4 style="color: var(--sidebar-text);">Boletín NEXUS</h4>
+            <p style="color: rgba(255,255,254,0.55); font-size: 0.8125rem; margin-bottom: 0.75rem;">Recibe lo mejor de la semana en tu correo.</p>
+            <form class="newsletter-form" style="flex-direction: column; gap: 0.5rem;">
+              <input type="email" placeholder="Tu correo" required aria-label="Correo electrónico">
+              <button type="submit" style="border-radius: var(--radius-btn); width: 100%;">Suscribirse</button>
+            </form>
+          </div>
+        </aside>
+      </div>
+
+      <footer class="site-footer">
+        <p>© 2026 NEXUS — Proyecto académico. Todos los derechos reservados.</p>
+      </footer>
+    </main>
+  </div>
+
+  <!-- Firebase CDN (compat) -->
+  <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore-compat.js"></script>
+
+  <!-- Scripts del proyecto -->
+  <script src="assets/js/config.js"></script>
+  <script src="assets/js/firebase-config.js"></script>
+  <script src="assets/js/auth.js"></script>
+  <script src="assets/js/firestore.js"></script>
+  <script src="assets/js/mock-data.js"></script>
+  <script src="assets/js/cache.js"></script>
+  <script src="assets/js/guardian-api.js"></script>
+  <script src="assets/js/youtube-api.js"></script>
+  <script src="assets/js/ui-renderer.js"></script>
+  <script src="assets/js/carousel.js"></script>
+  <script src="assets/js/main.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', async () => {
+      const params = new URLSearchParams(window.location.search);
+      const articleId = params.get('id');
+      const slug = params.get('slug');
+
+      if (articleId) {
+        // Fase 2: Cargar artículo desde Guardian API
+        await cargarArticulo(articleId);
+        // Fase 4: Configurar botón guardar
+        configurarBtnGuardar(articleId);
+      } else if (slug) {
+        // Fase 1 compat: Cargar desde mock-data
+        const noticia = typeof getNoticiasPorSlug === 'function' ? getNoticiasPorSlug(slug) : null;
+
+        if (!noticia) { window.location.href = 'index.html'; return; }
+
+        document.title = `NEXUS — ${noticia.titulo}`;
+
+        /* Breadcrumb */
+        const bcCat = document.getElementById('breadcrumb-cat');
+        bcCat.textContent = noticia.categoria;
+        bcCat.href = `categoria.html?cat=${encodeURIComponent(noticia.categoria)}`;
+        document.getElementById('breadcrumb-title').textContent = noticia.titulo.substring(0, 50) + '…';
+
+        /* Renderizar con Renderer si disponible */
+        if (typeof Renderer !== 'undefined') {
+          const rendered = Renderer.articleFull(noticia);
+          document.getElementById('article-header').innerHTML = rendered.header;
+          document.getElementById('article-hero').innerHTML = rendered.hero;
+          document.getElementById('article-body').innerHTML = `
+            <p>${noticia.descripcion}</p>
+            <p>En un contexto donde la información fluye a velocidades sin precedentes, esta noticia cobra especial relevancia para la sociedad colombiana y la comunidad internacional. Los expertos consultados coinciden en que las implicaciones de este desarrollo serán profundas y duraderas.</p>
+            <p>Según fuentes cercanas al tema, los próximos meses serán decisivos para determinar el alcance real de estos acontecimientos. Las instituciones involucradas han manifestado su compromiso con la transparencia y la rendición de cuentas.</p>
+            <p>"Es fundamental que la ciudadanía esté informada sobre estos temas", señaló un portavoz de la organización. "Solo a través del conocimiento podemos construir una sociedad más justa y equitativa".</p>
+            <p>Los analistas proyectan que este tipo de iniciativas se multipliquen en los próximos años, especialmente en regiones donde las necesidades son más apremiantes. La cooperación internacional jugará un papel clave en este proceso.</p>
+            <p>Mientras tanto, la comunidad académica ha recibido la noticia con entusiasmo, destacando las oportunidades de investigación y desarrollo que se abren a partir de este momento.</p>
+          `;
+        } else {
+          /* Fallback Fase 1 */
+          document.getElementById('article-header').innerHTML = `
+            <span class="category-tag">${noticia.categoria}</span>
+            <h1>${noticia.titulo}</h1>
+            <div class="article-author">
+              <img src="https://picsum.photos/seed/${noticia.autor.replace(/\s/g,'')}/80/80" alt="${noticia.autor}">
+              <div>
+                <strong>${noticia.autor}</strong>
+                <span> · ${formatearFecha(noticia.fecha)} · ${noticia.tiempoLectura} de lectura</span>
+              </div>
+            </div>
+          `;
+          document.getElementById('article-hero').innerHTML = `
+            <img src="${noticia.imagen}" alt="${noticia.titulo}" style="padding:0 2.5rem;">
+          `;
+          document.getElementById('article-body').innerHTML = `
+            <p>${noticia.descripcion}</p>
+            <p>En un contexto donde la información fluye a velocidades sin precedentes, esta noticia cobra especial relevancia.</p>
+          `;
+        }
+
+        /* Related */
+        const related = NOTICIAS.filter(n => n.categoria === noticia.categoria && n.id !== noticia.id).slice(0, 3);
+        const relatedEl = document.getElementById('related-articles');
+        if (typeof Renderer !== 'undefined') {
+          relatedEl.innerHTML = related.map(n => Renderer.relatedItem(n)).join('');
+        } else {
+          relatedEl.innerHTML = related.map(n => `
+            <a href="articulo.html?slug=${n.slug}" class="related-item">
+              <img src="${n.imagen}" alt="${n.titulo}">
+              <div>
+                <h5>${n.titulo}</h5>
+                <p class="meta-line">${n.tiempoLectura}</p>
+              </div>
+            </a>
+          `).join('');
+        }
+      } else {
+        window.location.href = 'index.html';
+        return;
+      }
+
+      /* Share */
+      const shareCopyBtn = document.getElementById('share-copy');
+      if (shareCopyBtn) {
+        shareCopyBtn.addEventListener('click', () => {
+          navigator.clipboard.writeText(window.location.href);
+          shareCopyBtn.textContent = '¡Copiado!';
+          setTimeout(() => shareCopyBtn.textContent = 'Copiar', 2000);
+        });
+      }
+    });
+
+    /* ── Fase 4: Botón guardar artículo ── */
+
+    /**
+     * Configura el botón guardar artículo con Firestore.
+     * Solo visible si el usuario está autenticado.
+     */
+    async function configurarBtnGuardar(articleId) {
+      const btn = document.getElementById('btn-guardar');
+      if (!btn) return;
+
+      // Esperar a que Firebase resuelva el estado de auth
+      fbAuth.onAuthStateChanged(async (user) => {
+        if (!user) {
+          btn.style.display = 'none';
+          return;
+        }
+
+        btn.style.display = '';
+        btn.dataset.articleId = articleId;
+
+        // Verificar si ya está guardado
+        const guardado = await Firestore.estaGuardado(user.uid, articleId);
+        actualizarEstadoBoton(btn, guardado);
+
+        // Click handler (solo una vez)
+        btn.onclick = async () => {
+          const yaGuardado = btn.classList.contains('guardado');
+
+          if (yaGuardado) {
+            const res = await Firestore.eliminarArticulo(user.uid, articleId);
+            if (res.exito) actualizarEstadoBoton(btn, false);
+          } else {
+            // Obtener datos del artículo del DOM
+            const articulo = obtenerDatosArticuloDelDOM(articleId);
+            const res = await Firestore.guardarArticulo(user.uid, articulo);
+            if (res.exito) actualizarEstadoBoton(btn, true);
+          }
+        };
+      });
+    }
+
+    function actualizarEstadoBoton(btn, guardado) {
+      const iconEl  = btn.querySelector('.guardar-icon');
+      const textoEl = btn.querySelector('.guardar-texto');
+      if (guardado) {
+        btn.classList.add('guardado');
+        if (iconEl)  iconEl.textContent  = '♥';
+        if (textoEl) textoEl.textContent = 'Guardado';
+      } else {
+        btn.classList.remove('guardado');
+        if (iconEl)  iconEl.textContent  = '♡';
+        if (textoEl) textoEl.textContent = 'Guardar';
+      }
+    }
+
+    /**
+     * Extrae los datos del artículo actual del DOM.
+     */
+    function obtenerDatosArticuloDelDOM(articleId) {
+      return {
+        id:          articleId,
+        titulo:      document.querySelector('.article-header h1')?.textContent || '',
+        categoria:   document.querySelector('.article-header .category-tag')?.textContent || '',
+        autor:       document.querySelector('.article-author strong')?.textContent || '',
+        fecha:       '',
+        imagen:      document.querySelector('.article-hero img')?.src || '',
+        urlOriginal: document.querySelector('.btn.btn-primary[target="_blank"]')?.href || '',
+        descripcion: document.querySelector('.article-body p')?.textContent?.substring(0, 200) || '',
+        slug:        new URLSearchParams(window.location.search).get('slug') || '',
+        tiempoLectura: '',
+      };
+    }
+  </script>
+</body>
+</html>

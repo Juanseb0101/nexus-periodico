@@ -1,0 +1,260 @@
+/* ============================================================
+   NEXUS — responsive.css
+   Breakpoints: tablet (768px), móvil (480px)
+   ============================================================ */
+
+@media (max-width: 1024px) {
+  .cards-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .article-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .article-aside {
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+
+  .aside-block {
+    flex: 1;
+    min-width: 260px;
+  }
+
+  .plans-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .video-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .videos-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .photo-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .card-featured {
+    grid-template-columns: 1fr;
+  }
+
+  .card-featured .card-image {
+    min-height: 240px;
+  }
+}
+
+@media (max-width: 768px) {
+  /* Sidebar collapses */
+  .sidebar {
+    transform: translateX(-100%);
+    transition: transform 0.35s var(--carousel-ease);
+  }
+
+  .sidebar.open {
+    transform: translateX(0);
+  }
+
+  .sidebar-overlay.active {
+    display: block;
+  }
+
+  .hamburger {
+    display: flex;
+  }
+
+  .main-content {
+    margin-left: 0;
+  }
+
+  /* Header */
+  .page-header {
+    padding: 4rem 1.5rem 1rem;
+  }
+
+  .page-header__title {
+    font-size: 1.75rem;
+  }
+
+  /* Carousel */
+  .carousel {
+    flex-direction: column;
+    height: auto;
+    padding: 0 1.5rem;
+    gap: 0.625rem;
+  }
+
+  .carousel-item,
+  .carousel-item:first-child,
+  .carousel-item:hover {
+    flex: none;
+    height: 220px;
+  }
+
+  .carousel-item .carousel-meta {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .carousel--category {
+    height: auto;
+  }
+
+  /* Cards */
+  .cards-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .category-section {
+    padding: 0 1.5rem;
+  }
+
+  /* Newsletter */
+  .newsletter {
+    padding: 3rem 1.5rem;
+  }
+
+  .newsletter-form {
+    flex-direction: column;
+    gap: 0.625rem;
+  }
+
+  .newsletter-form input {
+    border-right: 1px solid rgba(255, 255, 254, 0.15);
+    border-radius: var(--radius-btn);
+    width: 100%;
+  }
+
+  .newsletter-form button {
+    border-radius: var(--radius-btn);
+    width: 100%;
+  }
+
+  /* Plans */
+  .plans-grid {
+    grid-template-columns: 1fr;
+  }
+
+  /* Article */
+  .breadcrumb {
+    padding: 1.5rem 1.5rem 0;
+  }
+
+  .article-header {
+    padding: 0 1.5rem 1.5rem;
+  }
+
+  .article-header h1 {
+    font-size: 1.75rem;
+  }
+
+  .article-layout {
+    padding: 0 1.5rem 2rem;
+    gap: 2rem;
+  }
+
+  .article-aside {
+    flex-direction: column;
+  }
+
+  /* Search */
+  .search-hero {
+    padding: 4rem 1.5rem 1.5rem;
+  }
+
+  .search-results {
+    padding: 0 1.5rem 2rem;
+  }
+
+  /* Multimedia */
+  .video-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .videos-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .video-modal-overlay {
+    padding: 1rem;
+  }
+
+  .video-modal-box {
+    border-radius: 10px;
+  }
+
+  .photo-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  /* Filters */
+  .filters {
+    overflow-x: auto;
+    flex-wrap: nowrap;
+    padding-bottom: 0.5rem;
+  }
+
+  .filter-btn {
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  /* Auth */
+  .auth-container {
+    margin: 4rem 1.5rem 2rem;
+  }
+
+  /* Footer */
+  .site-footer {
+    padding: 1.5rem;
+  }
+
+  /* Section headers */
+  .section-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.5rem;
+  }
+}
+
+@media (max-width: 480px) {
+  html {
+    font-size: 15px;
+  }
+
+  .carousel-item,
+  .carousel-item:first-child,
+  .carousel-item:hover {
+    height: 180px;
+  }
+
+  .carousel-meta h3 {
+    font-size: 1rem;
+  }
+
+  h1 { font-size: 2rem; }
+  h2 { font-size: 1.5rem; }
+
+  .page-header__title {
+    font-size: 1.5rem;
+  }
+
+  .photo-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .card-featured .card-body {
+    padding: 1.5rem;
+  }
+
+  .card-featured .card-body h3 {
+    font-size: 1.375rem;
+  }
+
+  .plan-price {
+    font-size: 2rem;
+  }
+}
